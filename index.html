@@ -97,8 +97,8 @@
         <td class="data" data-l="Ultima verifica">${data(n["Data ultima verifica"])}</td>
         <td class="data" data-l="Prossima">${data(n["Prossima verifica"])}</td>
         <td><span class="uso u-${esc(n["Uso a valle"])}">${esc(USO[n["Uso a valle"]] || n["Uso a valle"])}</span></td>
-        <td class="fonte">${urls(n["Fonte ufficiale di verifica"]).length
-          ? `<a href="${esc(urls(n["Fonte ufficiale di verifica"])[0])}" target="_blank" rel="noopener">Apri ↗</a>`
+        <td class="fonte">${urls(n["Link al testo"]).length || urls(n["Fonte ufficiale di verifica"]).length
+          ? `<a href="${esc((urls(n["Link al testo"])[0]) || urls(n["Fonte ufficiale di verifica"])[0])}" target="_blank" rel="noopener">Apri ↗</a>`
           : `<span class="id" title="${esc(n["Fonte ufficiale di verifica"])}">senza link</span>`}</td>
       </tr>`).join("") || `<tr><td colspan="7">Nessuna norma con questi filtri.</td></tr>`;
     $("righe").querySelectorAll("tr.riga").forEach(tr => {

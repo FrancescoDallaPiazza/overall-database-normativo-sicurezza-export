@@ -26,7 +26,9 @@
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; background: var(--chiaro); color: var(--teal); font-size: 13px; padding: 8px; border-bottom: 2px solid var(--teal); }
   td { padding: 8px; border-bottom: 1px solid var(--linea); vertical-align: top; }
-  td.data { white-space: nowrap; }
+  td.data, td.fonte { white-space: nowrap; }
+  a { color: #1B5E8C; } td.fonte a { font-weight: bold; text-decoration: none; }
+  tr.dett a { overflow-wrap: anywhere; }
   tr.riga { cursor: pointer; } tr.riga:hover { background: #F7F5F1; }
   tr.dett td { background: #F7F5F1; font-size: 14px; color: var(--ink); }
   .uso { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
@@ -55,11 +57,12 @@
   </div>
   <p class="quanti" id="quanti"></p>
   <table>
-    <thead><tr><th>Norma</th><th>Titolo</th><th>Categoria</th><th>Ultima verifica</th><th>Prossima</th><th>Si può citare?</th></tr></thead>
+    <thead><tr><th>Norma</th><th>Titolo</th><th>Categoria</th><th>Ultima verifica</th><th>Prossima</th><th>Si può citare?</th><th>Fonte</th></tr></thead>
     <tbody id="righe"></tbody>
   </table>
   <footer>
-    Clic su una riga per l'edizione vigente e la fonte ufficiale. Il registro <b>non contiene il testo delle norme</b>, solo lo
+    «Apri ↗» porta alla fonte ufficiale usata per l'ultima verifica (Gazzetta Ufficiale, sito dell'ente); clic sulla riga per l'edizione vigente e tutte le fonti.
+    «Senza link»: la fonte è indicata solo per nome (per esempio «Gazzetta Ufficiale»). Il registro <b>non contiene il testo delle norme</b>, solo lo
     stato della loro verifica. Una norma «da verificare» non si cita in un documento per un cliente senza controllarla prima.
     Dati: <a href="rmn.json">rmn.json</a>, aggiornato a ogni ciclo di monitoraggio.
   </footer>
@@ -73,6 +76,10 @@
     archivio: "Abrogata o sostituita"
   };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // indirizzi web nel campo «Fonte ufficiale»: solo http(s), il resto resta testo
+  const URL_RE = /https?:\/\/[^\s;,()«»]+[^\s;,.()«»]/g;
+  const urls = s => String(s ?? "").match(URL_RE) || [];
+  const linkati = s => esc(s).replace(/https?:\/\/[^\s;,()«»]+[^\s;,.()«»]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
   const data = s => s ? String(s).slice(0, 10).split("-").reverse().join("/") : "—";
   const $ = id => document.getElementById(id);
   let norme = [], filtroUso = "";
@@ -90,18 +97,21 @@
         <td class="data" data-l="Ultima verifica">${data(n["Data ultima verifica"])}</td>
         <td class="data" data-l="Prossima">${data(n["Prossima verifica"])}</td>
         <td><span class="uso u-${esc(n["Uso a valle"])}">${esc(USO[n["Uso a valle"]] || n["Uso a valle"])}</span></td>
-      </tr>`).join("") || `<tr><td colspan="6">Nessuna norma con questi filtri.</td></tr>`;
+        <td class="fonte">${urls(n["Fonte ufficiale di verifica"]).length
+          ? `<a href="${esc(urls(n["Fonte ufficiale di verifica"])[0])}" target="_blank" rel="noopener">Apri ↗</a>`
+          : `<span class="id" title="${esc(n["Fonte ufficiale di verifica"])}">senza link</span>`}</td>
+      </tr>`).join("") || `<tr><td colspan="7">Nessuna norma con questi filtri.</td></tr>`;
     $("righe").querySelectorAll("tr.riga").forEach(tr => {
       const apri = () => {
         const n = viste[tr.dataset.i], s = tr.nextElementSibling;
         if (s && s.classList.contains("dett")) { s.remove(); return; }
-        tr.insertAdjacentHTML("afterend", `<tr class="dett"><td colspan="6">
+        tr.insertAdjacentHTML("afterend", `<tr class="dett"><td colspan="7">
           <b>Edizione vigente:</b> ${esc(n["Edizione / Revisione vigente"] || "—")}<br>
           <b>Esito ultima verifica:</b> ${esc(n["Esito ultima verifica"] || "—")} · <b>Stato:</b> ${esc(n["Stato norma"] || "—")}
           · <b>In vigore dal:</b> ${data(n["Entrata in vigore"])}<br>
-          <b>Fonte ufficiale:</b> ${esc(n["Fonte ufficiale di verifica"] || "—")}</td></tr>`);
+          <b>Fonte ufficiale:</b> ${linkati(n["Fonte ufficiale di verifica"] || "—")}</td></tr>`);
       };
-      tr.addEventListener("click", apri);
+      tr.addEventListener("click", e => { if (!e.target.closest("a")) apri(); });
       tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apri(); } });
     });
   }

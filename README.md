@@ -5,6 +5,8 @@ quali sono verificate alla fonte, quando, e se c'è una variazione non ancora re
 Si aggiorna ogni lunedì in automatico. **Non contiene il testo delle norme**, solo il loro
 stato di verifica.
 
+**Da consultare:** <https://francescodallapiazza.github.io/overall-database-normativo-sicurezza-export/> (pagina `index.html`, legge `rmn.json`).
+
 | File | Contenuto |
 |---|---|
 | `rmn.json` | Le norme con il campo «Uso a valle»: `utilizzabile`, `con_riserva`, `non_utilizzabile`, `archivio` |

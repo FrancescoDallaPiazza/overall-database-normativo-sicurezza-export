@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro Normativo Sicurezza — Overall Group</title>
+<style>
+  /* Legge rmn.json dello stesso repository: si aggiorna da sola a ogni pubblicazione (scripts/pubblica.py). */
+  :root { --teal: #174554; --ink: #1C2B31; --grigio: #5F6E74; --linea: #DFDBD3; --chiaro: #EAF2F0; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font: 15px/1.5 Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; }
+  header { background: var(--teal); color: #fff; padding: 22px max(4vw, 16px) 18px; }
+  h1 { margin: 0 0 4px; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
+  header p { margin: 0; color: #CFE3E0; font-size: 14px; }
+  main { padding: 18px max(4vw, 16px) 40px; max-width: 1400px; margin: 0 auto; }
+  .conti { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .conto { border: 1.5px solid var(--linea); border-radius: 8px; padding: 10px 14px; background: #fff; cursor: pointer;
+           font: inherit; color: inherit; text-align: left; min-width: 150px; flex: 1; }
+  .conto b { display: block; font-size: 26px; line-height: 1.1; }
+  .conto[aria-pressed="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
+  .filtri { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  input, select { font: inherit; font-size: 16px; padding: 9px 11px; border: 1.5px solid var(--linea); border-radius: 6px; min-height: 44px; }
+  input { flex: 2; min-width: 220px; } select { flex: 1; min-width: 200px; }
+  input:focus, select:focus, .conto:focus-visible { outline: 3px solid #8FC7BE; outline-offset: 1px; }
+  .quanti { color: var(--grigio); font-size: 13px; margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; background: var(--chiaro); color: var(--teal); font-size: 13px; padding: 8px; border-bottom: 2px solid var(--teal); }
+  td { padding: 8px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  td.data { white-space: nowrap; }
+  tr.riga { cursor: pointer; } tr.riga:hover { background: #F7F5F1; }
+  tr.dett td { background: #F7F5F1; font-size: 14px; color: var(--ink); }
+  .uso { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .u-utilizzabile { background: #DDF0E4; color: #1E6B3A; }
+  .u-con_riserva { background: #FFF1CC; color: #7A5600; }
+  .u-non_utilizzabile { background: #FBE0E0; color: #9B2C2C; }
+  .u-archivio { background: #E9E9E9; color: #555; }
+  .id { color: var(--grigio); font-size: 13px; white-space: nowrap; }
+  footer { color: var(--grigio); font-size: 13px; margin-top: 24px; }
+  @media (max-width: 700px) {
+    thead { display: none; } tr.riga { display: grid; padding: 8px 0; } tr.riga td { border: 0; padding: 2px 0; }
+    td.data::before { content: attr(data-l) ": "; color: var(--grigio); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Registro Normativo Sicurezza</h1>
+  <p id="sotto">Overall Group · norme di salute e sicurezza sul lavoro verificate alla fonte · caricamento…</p>
+</header>
+<main>
+  <div class="conti" id="conti"></div>
+  <div class="filtri">
+    <input id="cerca" type="search" placeholder="Cerca: numero, titolo, edizione (es. 81/2008, antincendio, preposto)" aria-label="Cerca">
+    <select id="cat" aria-label="Categoria"><option value="">Tutte le categorie</option></select>
+  </div>
+  <p class="quanti" id="quanti"></p>
+  <table>
+    <thead><tr><th>Norma</th><th>Titolo</th><th>Categoria</th><th>Ultima verifica</th><th>Prossima</th><th>Si può citare?</th></tr></thead>
+    <tbody id="righe"></tbody>
+  </table>
+  <footer>
+    Clic su una riga per l'edizione vigente e la fonte ufficiale. Il registro <b>non contiene il testo delle norme</b>, solo lo
+    stato della loro verifica. Una norma «da verificare» non si cita in un documento per un cliente senza controllarla prima.
+    Dati: <a href="rmn.json">rmn.json</a>, aggiornato a ogni ciclo di monitoraggio.
+  </footer>
+</main>
+<script>
+{
+  const USO = {
+    utilizzabile: "Sì, verificata",
+    con_riserva: "Con nota: variazione in corso",
+    non_utilizzabile: "No, da verificare prima",
+    archivio: "Abrogata o sostituita"
+  };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const data = s => s ? String(s).slice(0, 10).split("-").reverse().join("/") : "—";
+  const $ = id => document.getElementById(id);
+  let norme = [], filtroUso = "";
+
+  function disegna() {
+    const q = $("cerca").value.trim().toLowerCase(), cat = $("cat").value;
+    const viste = norme.filter(n => (!filtroUso || n["Uso a valle"] === filtroUso) && (!cat || n.Categoria === cat) &&
+      (!q || [n.ID, n["Identificativo norma"], n["Titolo / Oggetto"], n["Edizione / Revisione vigente"]].join(" ").toLowerCase().includes(q)));
+    $("quanti").textContent = `${viste.length} norme su ${norme.length}`;
+    $("righe").innerHTML = viste.map((n, i) => `
+      <tr class="riga" data-i="${i}" tabindex="0">
+        <td><b>${esc(n["Identificativo norma"])}</b><br><span class="id">${esc(n.ID)}</span></td>
+        <td>${esc(n["Titolo / Oggetto"])}</td>
+        <td>${esc(n.Categoria)}</td>
+        <td class="data" data-l="Ultima verifica">${data(n["Data ultima verifica"])}</td>
+        <td class="data" data-l="Prossima">${data(n["Prossima verifica"])}</td>
+        <td><span class="uso u-${esc(n["Uso a valle"])}">${esc(USO[n["Uso a valle"]] || n["Uso a valle"])}</span></td>
+      </tr>`).join("") || `<tr><td colspan="6">Nessuna norma con questi filtri.</td></tr>`;
+    $("righe").querySelectorAll("tr.riga").forEach(tr => {
+      const apri = () => {
+        const n = viste[tr.dataset.i], s = tr.nextElementSibling;
+        if (s && s.classList.contains("dett")) { s.remove(); return; }
+        tr.insertAdjacentHTML("afterend", `<tr class="dett"><td colspan="6">
+          <b>Edizione vigente:</b> ${esc(n["Edizione / Revisione vigente"] || "—")}<br>
+          <b>Esito ultima verifica:</b> ${esc(n["Esito ultima verifica"] || "—")} · <b>Stato:</b> ${esc(n["Stato norma"] || "—")}
+          · <b>In vigore dal:</b> ${data(n["Entrata in vigore"])}<br>
+          <b>Fonte ufficiale:</b> ${esc(n["Fonte ufficiale di verifica"] || "—")}</td></tr>`);
+      };
+      tr.addEventListener("click", apri);
+      tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apri(); } });
+    });
+  }
+
+  function conti() {
+    $("conti").innerHTML = Object.keys(USO).map(k => `<button class="conto" data-k="${k}" aria-pressed="false">
+      <b>${norme.filter(n => n["Uso a valle"] === k).length}</b><span class="uso u-${k}">${USO[k]}</span></button>`).join("");
+    $("conti").querySelectorAll(".conto").forEach(b => b.addEventListener("click", () => {
+      filtroUso = filtroUso === b.dataset.k ? "" : b.dataset.k;
+      $("conti").querySelectorAll(".conto").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === filtroUso));
+      disegna();
+    }));
+  }
+
+  fetch("rmn.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    norme = d.norme;
+    $("sotto").textContent = `Overall Group · ${norme.length} norme di salute e sicurezza sul lavoro · aggiornato al ${data(d.meta.generato_il)}`;
+    [...new Set(norme.map(n => n.Categoria).filter(Boolean))].sort().forEach(c => $("cat").add(new Option(c, c)));
+    conti(); disegna();
+    $("cerca").addEventListener("input", disegna); $("cat").addEventListener("change", disegna);
+  }).catch(() => { $("sotto").textContent = "Impossibile leggere rmn.json: riprovare più tardi."; });
+}
+</script>
+</body>
+</html>

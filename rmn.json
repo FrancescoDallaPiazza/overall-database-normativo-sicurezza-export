@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generato_il": "2026-11-30",
+  "generato_il": "2026-12-02",
   "sorgente": "Overall_Database_Normativo_Sicurezza.xlsx",
   "n_norme": 148
  },
@@ -58,9 +58,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Nessuna variazione",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-003.md. 01/11/2026: nessuna raccolta più recente; corretto il numero dei quesiti (44, non 51-52), controllato a vista sul PDF.",
-   "Uso a valle": "utilizzabile"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-004",
@@ -190,7 +190,7 @@
    "Periodicità verifica (mesi)": 12,
    "Data ultima verifica": "2026-11-30",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
-   "Prossima verifica": "2027-11-30",
+   "Prossima verifica": null,
    "Stato monitoraggio": "Archivio",
    "Note": "vedi schede/S-010.md. 30/11/2026: ABROGATO dal D.I. 22/01/2019 (S-146) con effetto dal 15/03/2019 (richiesta AppOverall #22). Nessun servizio Overall attivo lo cita oggi (verificato con grep su SitoInternet_Overall/pagine).",
    "Uso a valle": "archivio"
@@ -285,7 +285,7 @@
    "Periodicità verifica (mesi)": 3,
    "Data ultima verifica": "2026-09-27",
    "Esito ultima verifica": "Variazione rilevata - recepita",
-   "Prossima verifica": "2026-12-27",
+   "Prossima verifica": null,
    "Stato monitoraggio": "Archivio",
    "Note": "Abrogato dall'ASR 17/04/2025, Parte VII punto 3 (trascritto in formazione-81-utils-src/reference/asr-2025-parte-vii.md). Percorsi effettuati in vigenza del 2012 fatti salvi; durate vigenti in Parte II punto 8.3. Il transitorio per avviare corsi col regime vecchio è scaduto il 19/05/2026 (non 24/05: vedi asr-2025-parte-vii.md). Verificato sulla libreria il 27/09/2026.",
    "Uso a valle": "archivio"
@@ -324,9 +324,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-017.md. 01/11/2026, BURL letto: ancora il regime in vigore, ma l'allegato B è modificato dalla DGR XII/5667 (punto 7: richiesta ATS entro 10 giorni, non 30; punto 8: comunicazioni anche per i corsi carriponte). A-016.",
-   "Uso a valle": "con_riserva"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-018",
@@ -343,9 +343,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-018.md. 01/11/2026: confermata sulla fonte ufficiale (BURL), dispositivo letto. A-008 in corso: resta valutare i clienti del settore sanità in Lombardia e la libreria.",
-   "Uso a valle": "con_riserva"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-019",
@@ -362,9 +362,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-019.md. 01/11/2026: adozione della DGR XII/6661 confermata sul BURL; testo non ancora pubblicato. Nome «Ge.Fo.S.» solo su fonti di settore. A-004 e A-016.",
-   "Uso a valle": "con_riserva"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-020",
@@ -381,9 +381,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-020.md. 01/11/2026: DGR 10-1413 non modificata; atto attuativo nuovo D.D. 19/05/2026 n. 308 (BU n. 21 del 28/05/2026), e-learning per le sole Aziende sanitarie regionali (piattaforma MedMood). A-016.",
-   "Uso a valle": "con_riserva"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-021",
@@ -419,9 +419,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Nessuna variazione",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-022.md. 01/11/2026: D.A. 368 invariato; elenco regionale dei soggetti formatori aggiornato al 29/10/2026 (atto amministrativo, non letto).",
-   "Uso a valle": "utilizzabile"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-023",
@@ -457,9 +457,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Variazione rilevata - recepita",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-024.md. 01/11/2026: Calabria (DGR 393/2026, S-031) e Abruzzo (DGR 357/2026, S-032) escono dalla sentinella. Per le altre 14 ricerca aggregata, non BUR per BUR.",
-   "Uso a valle": "utilizzabile"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-025",
@@ -552,9 +552,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Nessuna variazione",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-029.md. 01/11/2026: non adottato nelle sedute del 22 e 27/10/2026.",
-   "Uso a valle": "utilizzabile"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-030",
@@ -590,9 +590,9 @@
    "Data ultima verifica": "2026-11-01",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
    "Prossima verifica": "2026-12-01",
-   "Stato monitoraggio": "In scadenza",
+   "Stato monitoraggio": "Scaduta",
    "Note": "vedi schede/S-031.md. Uscita dalla sentinella S-024 il 01/11/2026. A-016.",
-   "Uso a valle": "con_riserva"
+   "Uso a valle": "non_utilizzabile"
   },
   {
    "ID": "S-032",
@@ -1425,7 +1425,7 @@
    "Periodicità verifica (mesi)": 12,
    "Data ultima verifica": "2026-11-14",
    "Esito ultima verifica": "Variazione rilevata - azione in corso",
-   "Prossima verifica": "2027-11-14",
+   "Prossima verifica": null,
    "Stato monitoraggio": "Archivio",
    "Note": "vedi schede/S-075.md. Aggiunta il 14/11/2026 per la libreria DPI di dvr-overall (norma di prodotto: solo stato ed edizione). Solo stato ed edizione dal catalogo. Dubbio: per D02 e D03 basta citare la UNI EN ISO 16321-1:2025, o serve anche la parte 3 (protettori a rete)?",
    "Uso a valle": "archivio"
@@ -2223,7 +2223,7 @@
    "Periodicità verifica (mesi)": 12,
    "Data ultima verifica": "2026-11-14",
    "Esito ultima verifica": "Variazione rilevata - recepita",
-   "Prossima verifica": "2027-11-14",
+   "Prossima verifica": null,
    "Stato monitoraggio": "Archivio",
    "Note": "vedi schede/S-116.md. Aggiunta il 14/11/2026 per dvr-overall (passo 6a): la guida citata da dvr-overall è stata aggiornata dalla nota 14030/2025. A-022.",
    "Uso a valle": "archivio"
@@ -2280,7 +2280,7 @@
    "Periodicità verifica (mesi)": 12,
    "Data ultima verifica": "2026-11-14",
    "Esito ultima verifica": "Variazione rilevata - recepita",
-   "Prossima verifica": "2027-11-14",
+   "Prossima verifica": null,
    "Stato monitoraggio": "Archivio",
    "Note": "vedi schede/S-119.md. Aggiunta il 14/11/2026 per dvr-overall (passo 6a). Abrogazione letta nella libreria; l'app già dichiara che il valore viene dall'Accordo 2011.",
    "Uso a valle": "archivio"

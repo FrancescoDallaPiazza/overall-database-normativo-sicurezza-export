@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generato_il": "2026-12-02",
+  "generato_il": "2026-12-03",
   "sorgente": "Overall_Database_Normativo_Sicurezza.xlsx",
   "n_norme": 148
  },
@@ -358,10 +358,10 @@
    "Fonte ufficiale di verifica": "BURL Regione Lombardia: https://www.consultazioniburl.servizirl.it/ConsultazioneBurl/ (BURL SO n. 6 del 02/02/2026)",
    "Periodicità verifica (mesi)": 1,
    "Data ultima verifica": "2026-11-01",
-   "Esito ultima verifica": "Variazione rilevata - azione in corso",
+   "Esito ultima verifica": "Variazione rilevata - recepita",
    "Prossima verifica": "2026-12-01",
    "Stato monitoraggio": "Scaduta",
-   "Note": "vedi schede/S-018.md. 01/11/2026: confermata sulla fonte ufficiale (BURL), dispositivo letto. A-008 in corso: resta valutare i clienti del settore sanità in Lombardia e la libreria.",
+   "Note": "vedi schede/S-018.md. 01/11/2026: confermata sulla fonte ufficiale (BURL), dispositivo letto. 03/12/2026: A-008 chiusa, libreria già aggiornata e nessun cliente del settore sanità in Lombardia (Francesco).",
    "Link al testo": null,
    "Uso a valle": "non_utilizzabile"
   },

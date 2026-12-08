@@ -11990,20 +11990,20 @@
    "Categoria": "Legge / D.Lgs. / D.L.",
    "Identificativo norma": "L. 145/2018 art. 1 c. 784-quater, 784-octies, 784-novies",
    "Titolo / Oggetto": "Formazione scuola-lavoro (già PCTO): sezione del DVR per gli studenti, nuova denominazione, divieto di lavorazioni ad elevato rischio nelle convenzioni",
-   "Edizione / Revisione vigente": "GU n. 302 del 31/12/2018, S.O. n. 62; Normattiva: ultimo aggiornamento all'atto pubblicato il 27/11/2026. Commi letti in Gazzetta Ufficiale come inseriti: 784-quater dal D.L. 48/2023 art. 17 c. 4 (conv. L. 85/2023, GU n. 153 del 03/07/2023); 784-octies dal D.L. 127/2025 art. 1 c. 6 (conv. L. 164/2025, GU n. 257 del 05/11/2025); 784-novies dal D.L. 159/2025 art. 7 c. 2 (conv. L. 198/2025, GU n. 301 del 30/12/2025). Testo vigente dei commi non letto su Normattiva",
-   "Stato norma": null,
-   "Entrata in vigore": null,
+   "Edizione / Revisione vigente": "GU n. 302 del 31/12/2018, S.O. n. 62; Normattiva: ultimo aggiornamento all'atto pubblicato il 27/11/2026; sezione «art. 1 (commi 701-800)»: «Testo in vigore dal: 28-11-2026 al: 31-12-2026». Commi inseriti da: D.L. 48/2023 art. 17 c. 4 (784-quater; conv. L. 85/2023); D.L. 127/2025 art. 1 c. 6 (784-octies; conv. L. 164/2025); D.L. 159/2025 art. 7 c. 2 (784-novies; conv. L. 198/2025). Negli aggiornamenti all'articolo nessuna modifica successiva alla L. 85/2023",
+   "Stato norma": "Vigente",
+   "Entrata in vigore": "2019-01-01",
    "Servizi impattati": "Consulenza sicurezza",
    "Dove incide": "dvr-overall: modello V29 lavoratori minori (eccezione del progetto formativo, dvr-overall #73) e modello V30 studenti e tirocinanti (c. 784-quater e 784-novies nell'allegato)",
-   "Fonte ufficiale di verifica": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2018-12-30;145 (Normattiva, sezione «1 (commi 701-800)»: non leggibile in automatico, serve il PDF «vigente»); Gazzetta Ufficiale per gli atti modificativi",
+   "Fonte ufficiale di verifica": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2018-12-30;145 (Normattiva, sezione «1 (commi 701-800)»: si apre dal browser, non in lettura automatica); Gazzetta Ufficiale per gli atti modificativi",
    "Periodicità verifica (mesi)": 6,
-   "Data ultima verifica": null,
-   "Esito ultima verifica": "Da verificare",
-   "Prossima verifica": null,
-   "Stato monitoraggio": "Da verificare",
-   "Note": "vedi schede/S-602.md. Voce aperta l'08/12/2026 su richiesta di dvr-overall (issue registro #43). I tre commi sono letti in Gazzetta Ufficiale negli atti che li hanno inseriti; il testo vigente su Normattiva non si apre (HTTP 500): lettura in docs/piano-letture.md entro il 23/12/2026.",
-   "Link al testo": null,
-   "Uso a valle": "non_utilizzabile"
+   "Data ultima verifica": "2026-12-08",
+   "Esito ultima verifica": "Nessuna variazione",
+   "Prossima verifica": "2027-06-08",
+   "Stato monitoraggio": "OK",
+   "Note": "vedi schede/S-602.md. Voce aperta l'08/12/2026 su richiesta di dvr-overall (issue registro #43). Testo vigente dei c. 784-quater, 784-octies, 784-novies letto su Normattiva l'08/12/2026 (dal browser), uguale al testo coordinato con le leggi di conversione. I commi sono in vigore dal 05/05/2023 (784-quater; inciso sul segno distintivo dal 04/07/2023), 10/09/2025 (784-octies), 31/10/2025 (784-novies). Letture collegate in docs/piano-letture.md entro il 23/12/2026.",
+   "Link al testo": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2018-12-30;145",
+   "Uso a valle": "utilizzabile"
   }
  ]
 }

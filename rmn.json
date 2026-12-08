@@ -2,7 +2,7 @@
  "meta": {
   "generato_il": "2026-12-08",
   "sorgente": "Overall_Database_Normativo_Sicurezza.xlsx",
-  "n_norme": 600
+  "n_norme": 601
  },
  "norme": [
   {
@@ -2557,11 +2557,11 @@
    "Dove incide": "dvr-overall: rinvio V37 «Violenza e molestie sul lavoro, anche interne e di genere» (libreria 0.16, issue di dvr-overall)",
    "Fonte ufficiale di verifica": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2021-01-15;4 (Normattiva)",
    "Periodicità verifica (mesi)": 12,
-   "Data ultima verifica": "2026-11-18",
+   "Data ultima verifica": "2026-12-08",
    "Esito ultima verifica": "Nessuna variazione",
-   "Prossima verifica": "2027-11-18",
+   "Prossima verifica": "2027-12-08",
    "Stato monitoraggio": "OK",
-   "Note": "vedi schede/S-128.md. Aggiunta il 18/11/2026 per dvr-overall (rinvio V37).",
+   "Note": "vedi schede/S-128.md. Aggiunta il 18/11/2026 per dvr-overall (rinvio V37). Riletta l'08/12/2026 (issue registro #48): la legge ratifica la Convenzione; la Raccomandazione n. 206 non è nel titolo e ha la sua voce, S-603. Dubbio sulla traduzione dell'art. 9 lett. c): riga in docs/piano-letture.md entro il 23/12/2026.",
    "Link al testo": null,
    "Uso a valle": "utilizzabile"
   },
@@ -12003,6 +12003,26 @@
    "Stato monitoraggio": "OK",
    "Note": "vedi schede/S-602.md. Voce aperta l'08/12/2026 su richiesta di dvr-overall (issue registro #43). Testo vigente dei c. 784-quater, 784-octies, 784-novies letto su Normattiva l'08/12/2026 (dal browser), uguale al testo coordinato con le leggi di conversione. I commi sono in vigore dal 05/05/2023 (784-quater; inciso sul segno distintivo dal 04/07/2023), 10/09/2025 (784-octies), 31/10/2025 (784-novies). Letture collegate in docs/piano-letture.md entro il 23/12/2026.",
    "Link al testo": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2018-12-30;145",
+   "Uso a valle": "utilizzabile"
+  },
+  {
+   "ID": "S-603",
+   "Categoria": "Prassi (circolari, interpelli, FAQ)",
+   "Identificativo norma": "Raccomandazione OIL n. 206 del 2019",
+   "Titolo / Oggetto": "Raccomandazione sull'eliminazione della violenza e delle molestie nel mondo del lavoro («Violence and Harassment Recommendation, 2019 (No. 206)»); integra la Convenzione OIL n. 190",
+   "Edizione / Revisione vigente": "Adottata a Ginevra il 21/06/2019, 108ª sessione della Conferenza internazionale del lavoro. NORMLEX, letto l'08/12/2026: «Adoption: Geneva, 108th ILC session (21 Jun 2019)»; «Status: Up-to-date instrument.» Fanno fede i testi inglese e francese; traduzione italiana dell'Ufficio OIL per l'Italia e San Marino",
+   "Stato norma": "Vigente",
+   "Entrata in vigore": null,
+   "Servizi impattati": "Consulenza sicurezza",
+   "Dove incide": "dvr-overall: `docs/modelli/violenza-molestie.md` (riga «Raccomandazione OIL 206»), rinvio V37 «Violenza e molestie sul lavoro, anche interne e di genere» (par. 8: fattori e gruppi di pericoli e rischi di cui la valutazione dei rischi «dovrebbe tenere conto»; par. 7, 9 e 12; piano di dvr-overall del 07/12/2026, §3.3)",
+   "Fonte ufficiale di verifica": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:R206 (NORMLEX, ILO: si apre dal browser, alla lettura automatica risponde HTTP 403); testo autentico inglese e francese: https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_norm/@relconf/documents/meetingdocument/wcms_711575.pdf",
+   "Periodicità verifica (mesi)": 12,
+   "Data ultima verifica": "2026-12-08",
+   "Esito ultima verifica": "Nessuna variazione",
+   "Prossima verifica": "2027-12-08",
+   "Stato monitoraggio": "OK",
+   "Note": "vedi schede/S-603.md. Voce aperta l'08/12/2026 su richiesta di dvr-overall (issue registro #48). Per l'ILO le raccomandazioni «serve as non-binding guidelines»; nel testo il soggetto a cui si chiede di agire sono gli Stati, nessun paragrafo ha per soggetto il datore di lavoro. «Vigente» traduce la dicitura della fonte «Up-to-date instrument»; colonna «Entrata in vigore» vuota per deduzione nostra (la pagina dell'ILO parla di ratifica e di entrata in vigore solo per le Convenzioni). Categoria «Prassi» scelta per mancanza di una categoria per gli atti internazionali non vincolanti: da confermare. Riferimento di metodo per il DVR secondo la decisione di Francesco del 18/11/2026 riportata in schede/S-128.md (in docs/piano-letture.md resta aperta la lettura dell'art. 15 c. 1 lett. z-bis D.Lgs. 81/08); collegata a S-128 (L. 4/2021, Convenzione n. 190).",
+   "Link al testo": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@europe/@ro-geneva/@ilo-rome/documents/normativeinstrument/wcms_713418.pdf",
    "Uso a valle": "utilizzabile"
   }
  ]
